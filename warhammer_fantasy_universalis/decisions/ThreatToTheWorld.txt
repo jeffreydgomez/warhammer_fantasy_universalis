@@ -1,0 +1,38 @@
+country_decisions = {
+	war_become_threat_to_the_world = {
+		major = yes
+		potential = {
+			normal_or_historical_nations = yes
+			is_colonial_nation = no
+			NOT = { has_country_flag = war_activated_threat_to_the_world }
+			NOT = { has_country_modifier = threat_to_the_world }
+			OR = {
+				AND = {
+					culture_group = skaven_group
+					is_tribal = no
+					OR = { tag = U98 NOT = { exists = U98 } }
+					owns = 169
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						value = 130
+						continent = underempire
+					}
+				}
+				AND = {
+					culture_group = greenskins_group
+					OR = { tag = G99 NOT = { exists = G99 } }
+					num_of_provinces_owned_or_owned_by_non_sovereign_subjects_with = {
+						value = 125
+						culture_group = greenskins_group
+					}
+				}
+			}
+		}
+		allow = { is_at_war = no }
+		effect = {
+			set_country_flag = war_activated_threat_to_the_world
+			country_event = { id = threat_to_the_world_events.1 }
+		}
+		ai_will_do = { factor = 400 }
+		ai_importance = 400
+	}
+}

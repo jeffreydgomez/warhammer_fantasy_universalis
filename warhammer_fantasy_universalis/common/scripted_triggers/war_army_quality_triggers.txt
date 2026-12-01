@@ -1,0 +1,30 @@
+# Country-scope military requirements. Without Cradle of Civilization use
+# army tradition only: 150 * professionalism, capped at 90.
+war_army_professionalism_trigger = {
+	if = {
+		limit = { has_dlc = "Cradle of Civilization" }
+		army_professionalism = $professionalism$
+	}
+	else = { army_tradition = $tradition$ }
+}
+
+# Mission modernization also accepts Reform Army, but only with the DLC.
+war_professional_or_modern_army_trigger = {
+	if = {
+		limit = { has_dlc = "Cradle of Civilization" }
+		OR = {
+			army_professionalism = $professionalism$
+			has_country_modifier = war_modern_army
+		}
+	}
+	else = { army_tradition = $tradition$ }
+}
+
+# Full-drill requirements: 3 tradition per regiment, capped at 90.
+war_full_drill_trigger = {
+	if = {
+		limit = { has_dlc = "Cradle of Civilization" }
+		num_of_regiments_at_full_drill = $regiments$
+	}
+	else = { army_tradition = $tradition$ }
+}

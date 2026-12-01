@@ -373,12 +373,11 @@ country_event = {
 		}
 	}
 
-	option = { # Khornate Option for Vargs
+	option = { # Dedicate the realm to Khorne
 		name = flavor_norscan_events.4.f
 		ai_chance = { factor = 0 }
 		trigger = {
 			NOT = { has_country_flag = WAR_NOR_branching_chaos }
-			tag = A33
 		}
 		custom_tooltip = flavor_norscan_events.4.f.tt
 		clr_country_flag = WAR_NOR_branching_norse
@@ -391,6 +390,72 @@ country_event = {
 		add_manpower = -10
 		add_treasury = -250
 		add_prestige = 20
+		add_country_modifier = {
+				name = norsca_sacrifice_chaos
+				duration = 3650
+		}
+	}
+
+	option = { # Dedicate the realm to Nurgle
+		name = flavor_norscan_events.4.g
+		ai_chance = { factor = 0 }
+		trigger = {
+			NOT = { has_country_flag = WAR_NOR_branching_chaos }
+		}
+		custom_tooltip = flavor_norscan_events.4.c.tt
+		clr_country_flag = WAR_NOR_branching_norse
+		clr_country_flag = WAR_NOR_branching_old
+		set_country_flag = WAR_NOR_branching_chaos
+		custom_tooltip = "   "
+		change_religion = nurglite_religion
+		swap_non_generic_missions = yes
+		kill_heir = {}
+		add_manpower = -8
+		add_treasury = -200
+		add_country_modifier = {
+				name = norsca_sacrifice_chaos
+				duration = 3650
+		}
+	}
+
+	option = { # Dedicate the realm to Tzeentch
+		name = flavor_norscan_events.4.h
+		ai_chance = { factor = 0 }
+		trigger = {
+			NOT = { has_country_flag = WAR_NOR_branching_chaos }
+		}
+		custom_tooltip = flavor_norscan_events.4.c.tt
+		clr_country_flag = WAR_NOR_branching_norse
+		clr_country_flag = WAR_NOR_branching_old
+		set_country_flag = WAR_NOR_branching_chaos
+		custom_tooltip = "   "
+		change_religion = tzeentchian_religion
+		swap_non_generic_missions = yes
+		kill_heir = {}
+		add_manpower = -8
+		add_treasury = -200
+		add_country_modifier = {
+				name = norsca_sacrifice_chaos
+				duration = 3650
+		}
+	}
+
+	option = { # Dedicate the realm to Slaanesh
+		name = flavor_norscan_events.4.i
+		ai_chance = { factor = 0 }
+		trigger = {
+			NOT = { has_country_flag = WAR_NOR_branching_chaos }
+		}
+		custom_tooltip = flavor_norscan_events.4.c.tt
+		clr_country_flag = WAR_NOR_branching_norse
+		clr_country_flag = WAR_NOR_branching_old
+		set_country_flag = WAR_NOR_branching_chaos
+		custom_tooltip = "   "
+		change_religion = slaaneshi_religion
+		swap_non_generic_missions = yes
+		kill_heir = {}
+		add_manpower = -8
+		add_treasury = -200
 		add_country_modifier = {
 				name = norsca_sacrifice_chaos
 				duration = 3650
@@ -414,11 +479,14 @@ country_event = {
 				OR = {
 					religion = chaos_undivided_religion
 					religion = khornate_religion
+					religion = nurglite_religion
+					religion = tzeentchian_religion
+					religion = slaaneshi_religion
 				}
 			}
 			random_list = {
 				4 = { set_country_flag = WAR_NOR_branching_norse clr_country_flag = WAR_NOR_branching_chaos clr_country_flag = WAR_NOR_branching_old change_religion = norscan}
-				95 = { set_country_flag = WAR_NOR_branching_chaos clr_country_flag = WAR_NOR_branching_norse clr_country_flag = WAR_NOR_branching_old change_religion = chaos_undivided_religion}
+				95 = { set_country_flag = WAR_NOR_branching_chaos clr_country_flag = WAR_NOR_branching_norse clr_country_flag = WAR_NOR_branching_old } # Keep the chosen Chaos god.
 				1 = { set_country_flag = WAR_NOR_branching_old clr_country_flag = WAR_NOR_branching_norse clr_country_flag = WAR_NOR_branching_chaos change_religion = druidism}
 			}
 		}
